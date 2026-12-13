@@ -163,6 +163,11 @@ export default function Historia() {
             {/* BRASÃO E BANDEIRA OFICIAIS */}
             <View style={styles.brasaoCard}>
               <Text style={styles.brasaoTitle}>Brasão e Bandeira de Guarapuava</Text>
+              <Image
+                source={require("../assets/images/brasao.jpg")}
+                style={styles.brasaoImage}
+                resizeMode="contain"
+              />
               <Text style={styles.brasaoIntro}>
                 O Brasão Oficial reúne os elementos que contam a formação da cidade. Cada símbolo representa uma parte da história local:
               </Text>
@@ -515,6 +520,12 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     color: colors.gold,
     marginBottom: 2,
+  },
+  brasaoImage: {
+    width: "100%",
+    height: 180,
+    marginVertical: 8,
+    borderRadius: colors.radiusSm,
   },
   brasaoIntro: {
     fontSize: 14,

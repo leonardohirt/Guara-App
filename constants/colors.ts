@@ -1,31 +1,31 @@
 export const colors = {
-  // 1. Fundo Editorial Claro (Coroa Mural / Papel)
-  background: "#F7F8FA",
-  backgroundDark: "#E9EDF2",
-  backgroundElevated: "#FFFFFF",
+  // 1. Fundo Azul-Marinho Cívico (Identidade oficial de Guarapuava)
+  background: "#0D1B2A",
+  backgroundDark: "#08121D",
+  backgroundElevated: "#16263A",
   
-  // 2. Cor Institucional Principal: Azul Celeste do Brasão de Guarapuava
-  gold: "#3B82C4",
-  goldBright: "#2563A8",
+  // 2. Cor Institucional Principal: Azul Celeste do Brasão
+  gold: "#4DA3FF",
+  goldBright: "#7CC0FF",
   goldChampagne: "#EBF4FF",
-  goldLight: "rgba(59, 130, 196, 0.12)",
-  goldGlow: "rgba(59, 130, 196, 0.24)",
+  goldLight: "rgba(77, 163, 255, 0.14)",
+  goldGlow: "rgba(77, 163, 255, 0.28)",
 
   // 2b. Acento secundário: Ouro dos Trigais
   accentGold: "#D4A017",
   
-  // 3. Superfícies brancas limpas e discretas
-  card: "#FFFFFF",
-  cardGlass: "#FFFFFF",
-  cardGlassHover: "#F1F5F9",
-  cardBorder: "rgba(43, 108, 176, 0.25)",
-  cardBorderSubtle: "rgba(15, 23, 42, 0.08)",
+  // 3. Superfícies Azul Petróleo limpas
+  card: "#16263A",
+  cardGlass: "#16263A",
+  cardGlassHover: "#1E334D",
+  cardBorder: "rgba(77, 163, 255, 0.30)",
+  cardBorderSubtle: "rgba(255, 255, 255, 0.10)",
   
-  // 4. Tipografia escura de alto contraste (WCAG AAA)
-  text: "#0F172A",
-  textMuted: "#334155",
-  textSubtle: "#475569",
-  textDark: "#FFFFFF",
+  // 4. Tipografia clara de alto contraste (WCAG AAA)
+  text: "#F8FAFC",
+  textMuted: "#CBD5E1",
+  textSubtle: "#94A3B8",
+  textDark: "#08121D",
   
   // 5. Estados funcionais
   correct: "#10B981",
