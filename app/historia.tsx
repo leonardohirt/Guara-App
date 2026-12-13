@@ -1,7 +1,7 @@
 import { Feather } from "@expo/vector-icons";
-import { Stack } from "expo-router";
+import { Stack, useRouter } from "expo-router";
 import React from "react";
-import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { colors } from "@/constants/colors";
 
 const timelineEvents = [
@@ -35,6 +35,7 @@ const timelineEvents = [
 ];
 
 export default function Historia() {
+  const router = useRouter();
   return (
     <View style={styles.container}>
       <Stack.Screen
@@ -70,10 +71,22 @@ export default function Historia() {
           {/* INTRODUÇÃO EDITORIAL */}
           <View style={styles.sectionBlock}>
             <Text style={styles.leadText}>
-              O topônimo <Text style={styles.highlightBold}>Guarapuava</Text> provém da língua tupi-guarani:{" "}
+              O nome <Text style={styles.highlightBold}>Guarapuava</Text> vem da língua tupi-guarani:{" "}
               <Text style={styles.italicText}>guará</Text> (lobo-guará) e{" "}
-              <Text style={styles.italicText}>puava</Text> (bravo ou rumor sonoro), batizando a vastidão dos campos do centro do Paraná.
+              <Text style={styles.italicText}>puava</Text> (bravo ou som que ecoa), batizando os campos do centro do Paraná.
             </Text>
+
+            <View style={styles.glossaryBox}>
+              <Text style={styles.glossaryTitle}>EM POUCAS PALAVRAS</Text>
+              <Text style={styles.glossaryItem}>
+                <Text style={styles.glossaryTerm}>• Freguesia: </Text>
+                antigo nome dado a um povoado organizado em torno de uma igreja.
+              </Text>
+              <Text style={styles.glossaryItem}>
+                <Text style={styles.glossaryTerm}>• Terceiro Planalto: </Text>
+                a região mais alta e fria do interior do Paraná, onde fica Guarapuava.
+              </Text>
+            </View>
           </View>
 
           {/* LINHA DO TEMPO CRONOLÓGICA */}
@@ -153,6 +166,29 @@ export default function Historia() {
                 “Guarapuava é menina radiante, com o ouro dos trigais a se enfeitar! Teu vulto sem igual, pinheiro magistral, eu sempre hei de cantar com ardor!”
               </Text>
               <Text style={styles.quoteAuthor}>— Versos do Hino Municipal de Guarapuava</Text>
+            </View>
+
+            {/* PRÓXIMOS PASSOS */}
+            <View style={styles.nextStepsBox}>
+              <Text style={styles.nextStepsLabel}>CONTINUE EXPLORANDO</Text>
+              <View style={styles.nextStepsRow}>
+                <TouchableOpacity
+                  style={styles.nextStepBtn}
+                  activeOpacity={0.85}
+                  onPress={() => router.push("/fotos")}
+                >
+                  <Feather name="image" size={16} color={colors.gold} />
+                  <Text style={styles.nextStepBtnText}>Ver Ontem e Hoje</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.nextStepBtn, styles.nextStepBtnPrimary]}
+                  activeOpacity={0.85}
+                  onPress={() => router.push("/quiz")}
+                >
+                  <Feather name="award" size={16} color={colors.textDark} />
+                  <Text style={styles.nextStepBtnPrimaryText}>Testar no Quiz</Text>
+                </TouchableOpacity>
+              </View>
             </View>
           </View>
 
@@ -377,5 +413,74 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     color: colors.goldBright,
     letterSpacing: 0.3,
+  },
+  glossaryBox: {
+    marginTop: colors.spacing.md,
+    backgroundColor: colors.card,
+    borderRadius: colors.radius,
+    padding: colors.spacing.md,
+    borderWidth: 1,
+    borderColor: colors.cardBorderSubtle,
+    gap: 6,
+  },
+  glossaryTitle: {
+    fontSize: 11,
+    fontWeight: "800",
+    color: colors.gold,
+    letterSpacing: 1.1,
+    marginBottom: 2,
+  },
+  glossaryItem: {
+    fontSize: 14,
+    color: colors.textMuted,
+    lineHeight: 20,
+  },
+  glossaryTerm: {
+    fontWeight: "700",
+    color: colors.text,
+  },
+  nextStepsBox: {
+    marginTop: colors.spacing.lg,
+    paddingTop: colors.spacing.md,
+    borderTopWidth: 1,
+    borderTopColor: colors.cardBorderSubtle,
+  },
+  nextStepsLabel: {
+    fontSize: 11,
+    fontWeight: "800",
+    color: colors.textSubtle,
+    letterSpacing: 1.2,
+    marginBottom: colors.spacing.sm,
+  },
+  nextStepsRow: {
+    flexDirection: "row",
+    gap: colors.spacing.sm,
+  },
+  nextStepBtn: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    paddingVertical: 13,
+    paddingHorizontal: 12,
+    borderRadius: colors.radius,
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.cardBorder,
+  },
+  nextStepBtnPrimary: {
+    backgroundColor: colors.gold,
+    borderColor: colors.gold,
+  },
+  nextStepBtnText: {
+    fontSize: 13.5,
+    fontWeight: "700",
+    color: colors.text,
+  },
+  nextStepBtnPrimaryText: {
+    fontSize: 13.5,
+    fontWeight: "800",
+    color: colors.textDark,
   },
 });

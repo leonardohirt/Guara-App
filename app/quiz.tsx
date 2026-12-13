@@ -1,7 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";
 import { Feather } from "@expo/vector-icons";
-import { Stack } from "expo-router";
+import { Stack, useRouter } from "expo-router";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Alert,
@@ -144,6 +144,7 @@ const allQuestions: QuestionItem[] = [
 const optionLetters = ["A", "B", "C", "D"];
 
 export default function Quiz() {
+  const router = useRouter();
   const [questions, setQuestions] = useState<QuestionItem[]>([]);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
@@ -455,6 +456,25 @@ export default function Quiz() {
                   <Feather name="share-2" size={16} color={colors.text} style={{ marginRight: 8 }} />
                   <Text style={styles.shareButtonText}>COMPARTILHAR RESULTADO</Text>
                 </TouchableOpacity>
+
+                <View style={styles.reviewLinksRow}>
+                  <TouchableOpacity
+                    style={styles.reviewLinkBtn}
+                    onPress={() => router.push("/historia")}
+                    activeOpacity={0.8}
+                  >
+                    <Feather name="book-open" size={14} color={colors.gold} />
+                    <Text style={styles.reviewLinkText}>Rever História</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={styles.reviewLinkBtn}
+                    onPress={() => router.push("/hino")}
+                    activeOpacity={0.8}
+                  >
+                    <Feather name="music" size={14} color={colors.gold} />
+                    <Text style={styles.reviewLinkText}>Ouvir Hino</Text>
+                  </TouchableOpacity>
+                </View>
               </View>
             </View>
           </ScrollView>
@@ -747,5 +767,27 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: "700",
     letterSpacing: 0.5,
+  },
+  reviewLinksRow: {
+    flexDirection: "row",
+    gap: colors.spacing.sm,
+    marginTop: colors.spacing.xs,
+  },
+  reviewLinkBtn: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    paddingVertical: 11,
+    borderRadius: colors.radius,
+    backgroundColor: colors.background,
+    borderWidth: 1,
+    borderColor: colors.cardBorderSubtle,
+  },
+  reviewLinkText: {
+    fontSize: 13,
+    fontWeight: "700",
+    color: colors.goldBright,
   },
 });

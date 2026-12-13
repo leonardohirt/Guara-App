@@ -39,6 +39,29 @@ const lyrics = [
   { text: "Guarapuava é teu grande amor!", start: 89000, end: 93000 },
 ];
 
+const lyricMeanings = [
+  {
+    verse: "“Teu vulto sem igual, Pinheiro magistral”",
+    meaning:
+      "Refere-se à Araucária (pinheiro-do-paraná), árvore símbolo da região, exaltada por sua altura, força e longevidade.",
+  },
+  {
+    verse: "“Vaqueiro colossal, figura imortal”",
+    meaning:
+      "Homenageia os antigos tropeiros e peões que desbravaram os campos de Guarapuava e construíram a economia local.",
+  },
+  {
+    verse: "“Guarapuava é menina radiante”",
+    meaning:
+      "Metáfora poética que retrata a cidade como jovem, cheia de vida e promissora no centro do Paraná.",
+  },
+  {
+    verse: "“Com o ouro dos trigais a se enfeitar”",
+    meaning:
+      "Celebra a força da agricultura regional — especialmente o cultivo de trigo, cevada e grãos nos campos dourados.",
+  },
+];
+
 function formatMillis(ms: number) {
   const totalSeconds = Math.floor(ms / 1000);
   const minutes = Math.floor(totalSeconds / 60);
@@ -55,6 +78,7 @@ export default function Hino() {
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
   const [currentLine, setCurrentLine] = useState<number | null>(null);
+  const [showMeaning, setShowMeaning] = useState(false);
 
   async function toggleAudio() {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
@@ -189,16 +213,55 @@ export default function Hino() {
 
         {/* TELEPROMPTER / LETRA */}
         <View style={styles.lyricsSection}>
-          <View style={styles.lyricsHeaderRow}>
-            <Feather name="align-left" size={14} color={colors.gold} style={{ marginRight: 6 }} />
-            <Text style={styles.lyricsHeaderText}>LETRA SINCRONIZADA</Text>
+          <View style={styles.lyricsTabsRow}>
+            <TouchableOpacity
+              style={[styles.lyricsTab, !showMeaning && styles.lyricsTabActive]}
+              onPress={() => setShowMeaning(false)}
+              activeOpacity={0.8}
+            >
+              <Feather
+                name="align-left"
+                size={14}
+                color={!showMeaning ? colors.textDark : colors.gold}
+              />
+              <Text style={[styles.lyricsTabText, !showMeaning && styles.lyricsTabTextActive]}>
+                Letra Sincronizada
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.lyricsTab, showMeaning && styles.lyricsTabActive]}
+              onPress={() => setShowMeaning(true)}
+              activeOpacity={0.8}
+            >
+              <Feather
+                name="book-open"
+                size={14}
+                color={showMeaning ? colors.textDark : colors.gold}
+              />
+              <Text style={[styles.lyricsTabText, showMeaning && styles.lyricsTabTextActive]}>
+                Entenda a Letra
+              </Text>
+            </TouchableOpacity>
           </View>
 
-          <ScrollView
-            ref={scrollRef}
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={styles.lyricsScrollContent}
-          >
+          {showMeaning ? (
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={styles.lyricsScrollContent}
+            >
+              {lyricMeanings.map((item, idx) => (
+                <View key={idx} style={styles.meaningCard}>
+                  <Text style={styles.meaningVerse}>{item.verse}</Text>
+                  <Text style={styles.meaningText}>{item.meaning}</Text>
+                </View>
+              ))}
+            </ScrollView>
+          ) : (
+            <ScrollView
+              ref={scrollRef}
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={styles.lyricsScrollContent}
+            >
             {lyrics.map((line, index) => {
               const isActive = index === currentLine;
               return (
@@ -221,6 +284,7 @@ export default function Hino() {
               );
             })}
           </ScrollView>
+          )}
         </View>
 
       </View>
@@ -375,5 +439,54 @@ const styles = StyleSheet.create({
     color: colors.text,
     fontWeight: "700",
     fontSize: 16.5,
+  },
+  lyricsTabsRow: {
+    flexDirection: "row",
+    gap: colors.spacing.sm,
+    marginBottom: colors.spacing.md,
+  },
+  lyricsTab: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    paddingVertical: 10,
+    borderRadius: colors.radius,
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.cardBorderSubtle,
+  },
+  lyricsTabActive: {
+    backgroundColor: colors.gold,
+    borderColor: colors.gold,
+  },
+  lyricsTabText: {
+    fontSize: 12.5,
+    fontWeight: "700",
+    color: colors.text,
+  },
+  lyricsTabTextActive: {
+    color: colors.textDark,
+  },
+  meaningCard: {
+    backgroundColor: colors.card,
+    borderRadius: colors.radius,
+    padding: colors.spacing.md,
+    borderWidth: 1,
+    borderColor: colors.cardBorderSubtle,
+    marginBottom: colors.spacing.sm,
+  },
+  meaningVerse: {
+    fontSize: 14,
+    fontWeight: "700",
+    color: colors.goldBright,
+    fontStyle: "italic",
+    marginBottom: 6,
+  },
+  meaningText: {
+    fontSize: 14.5,
+    color: colors.textMuted,
+    lineHeight: 22,
   },
 });

@@ -1,12 +1,16 @@
+import { Feather } from "@expo/vector-icons";
 import { Stack } from "expo-router";
-import React from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import React, { useState } from "react";
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { colors } from "@/constants/colors";
+
+type Categoria = "Todos" | "História" | "Natureza" | "Cultura";
 
 interface CuriosidadeItem {
   id: number;
   numero: string;
-  emoji: string;
+  icon: keyof typeof Feather.glyphMap;
+  categoria: Exclude<Categoria, "Todos">;
   pergunta: string;
   resposta: string;
 }
@@ -15,7 +19,8 @@ const listaCuriosidades: CuriosidadeItem[] = [
   {
     id: 1,
     numero: "#01",
-    emoji: "🐺",
+    icon: "compass",
+    categoria: "História",
     pergunta: "Origem do Nome 'Guarapuava'",
     resposta:
       "Vem do tronco linguístico tupi-guarani: 'Guará' (lobo-guará) e 'Puava' (bravo ou rumor sonoro que ecoa), batizando a terra do 'Lobo Bravo'.",
@@ -23,7 +28,8 @@ const listaCuriosidades: CuriosidadeItem[] = [
   {
     id: 2,
     numero: "#02",
-    emoji: "🎼",
+    icon: "music",
+    categoria: "Cultura",
     pergunta: "Quem escreveu o hino municipal?",
     resposta:
       "A letra foi composta pela poetisa Gilda Boscardim Todeschini e a melodia pelo maestro Luiz Eulógio Zilli, formalizado como símbolo cívico oficial.",
@@ -31,7 +37,8 @@ const listaCuriosidades: CuriosidadeItem[] = [
   {
     id: 3,
     numero: "#03",
-    emoji: "🌲",
+    icon: "feather",
+    categoria: "Natureza",
     pergunta: "O 'Pinheiro Magistral'",
     resposta:
       "A Araucaria angustifolia é o símbolo vegetal maior da nossa terra, exaltada no hino como testemunha de longevidade, altivez e força cívica.",
@@ -39,7 +46,8 @@ const listaCuriosidades: CuriosidadeItem[] = [
   {
     id: 4,
     numero: "#04",
-    emoji: "🏔️",
+    icon: "map-pin",
+    categoria: "Natureza",
     pergunta: "Capital do Terceiro Planalto",
     resposta:
       "Situada a 1.100 metros de altitude média, Guarapuava destaca-se entre as cidades de clima temperado mais ameno e maior altitude do Paraná.",
@@ -47,7 +55,8 @@ const listaCuriosidades: CuriosidadeItem[] = [
   {
     id: 5,
     numero: "#05",
-    emoji: "📜",
+    icon: "archive",
+    categoria: "Cultura",
     pergunta: "Salvaguarda da Partitura Histórica",
     resposta:
       "O manuscrito original da partitura do hino municipal está sob a guarda e preservação permanente do Museu Histórico Visconde de Guarapuava.",
@@ -55,7 +64,8 @@ const listaCuriosidades: CuriosidadeItem[] = [
   {
     id: 6,
     numero: "#06",
-    emoji: "🌾",
+    icon: "award",
+    categoria: "Cultura",
     pergunta: "Polo Global da Cevada e Malte",
     resposta:
       "O município abriga a maior maltaria da América Latina (Cooperativa Agrária), sendo referência internacional no cultivo e beneficiamento de malte cervejeiro.",
@@ -63,7 +73,8 @@ const listaCuriosidades: CuriosidadeItem[] = [
   {
     id: 7,
     numero: "#07",
-    emoji: "🌊",
+    icon: "droplet",
+    categoria: "Natureza",
     pergunta: "O Majestoso Salto São Francisco",
     resposta:
       "Com 196 metros de queda livre contínua, constitui o maior salto hidrográfico da Região Sul do Brasil, localizado nos limites territoriais de Guarapuava.",
@@ -71,7 +82,8 @@ const listaCuriosidades: CuriosidadeItem[] = [
   {
     id: 8,
     numero: "#08",
-    emoji: "💧",
+    icon: "map",
+    categoria: "História",
     pergunta: "O Antigo Rocio da Lagoa das Lágrimas",
     resposta:
       "Antes de se transformar no principal parque de convivência central, o espaço era denominado 'Rocio', servindo de parada hídrica para os tropeiros.",
@@ -79,7 +91,8 @@ const listaCuriosidades: CuriosidadeItem[] = [
   {
     id: 9,
     numero: "#09",
-    emoji: "🐎",
+    icon: "navigation",
+    categoria: "História",
     pergunta: "Rota Estratégica do Tropeirismo",
     resposta:
       "Pela posição geográfica entre os campos de Palmas e o litoral, Guarapuava foi entreposto obrigatório de caravanas comerciais e tropas de mulas no século XIX.",
@@ -87,7 +100,8 @@ const listaCuriosidades: CuriosidadeItem[] = [
   {
     id: 10,
     numero: "#10",
-    emoji: "✨",
+    icon: "sun",
+    categoria: "Cultura",
     pergunta: "A Alcunha de 'Menina Radiante'",
     resposta:
       "Verso consagrado do hino municipal que personifica a cidade, associando a luminosidade do sol aos trigais dourados que enfeitavam as colinas.",
@@ -95,7 +109,8 @@ const listaCuriosidades: CuriosidadeItem[] = [
   {
     id: 11,
     numero: "#11",
-    emoji: "🏛️",
+    icon: "book-open",
+    categoria: "História",
     pergunta: "Belmiro de Miranda e o Abolicionismo",
     resposta:
       "Mestre de obras histórico nascido cativo em 1825, Belmiro comprou a própria alforria trabalhando em horas noturnas e libertou mais de 50 escravizados.",
@@ -103,14 +118,23 @@ const listaCuriosidades: CuriosidadeItem[] = [
   {
     id: 12,
     numero: "#12",
-    emoji: "🛡️",
+    icon: "shield",
+    categoria: "História",
     pergunta: "O Fortim Atalaia de 1810",
     resposta:
       "Construído pela Real Expedição de Conquista liderada por Diogo Pinto de Azevedo Portugal, constituiu o primeiro ponto fortificado de povoamento colonial.",
   },
 ];
 
+const categorias: Categoria[] = ["Todos", "História", "Natureza", "Cultura"];
+
 export default function Curiosidades() {
+  const [filtro, setFiltro] = useState<Categoria>("Todos");
+  const itensFiltrados =
+    filtro === "Todos"
+      ? listaCuriosidades
+      : listaCuriosidades.filter((item) => item.categoria === filtro);
+
   return (
     <View style={styles.container}>
       <Stack.Screen
@@ -143,16 +167,35 @@ export default function Curiosidades() {
             </Text>
           </View>
 
+          {/* FILTROS POR TEMA */}
+          <View style={styles.filterRow}>
+            {categorias.map((cat) => {
+              const active = filtro === cat;
+              return (
+                <TouchableOpacity
+                  key={cat}
+                  style={[styles.filterChip, active && styles.filterChipActive]}
+                  onPress={() => setFiltro(cat)}
+                  activeOpacity={0.8}
+                >
+                  <Text style={[styles.filterChipText, active && styles.filterChipTextActive]}>
+                    {cat}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+
           {/* LISTA DE CARTÕES PADRONIZADOS */}
           <View style={styles.cardsList}>
-            {listaCuriosidades.map((item) => (
+            {itensFiltrados.map((item) => (
               <View key={item.id} style={styles.curiosidadeCard}>
                 <View style={styles.cardHeaderRow}>
                   <View style={styles.iconCircle}>
-                    <Text style={styles.iconEmoji}>{item.emoji}</Text>
+                    <Feather name={item.icon} size={20} color={colors.gold} />
                   </View>
                   <View style={styles.numberBadge}>
-                    <Text style={styles.numberText}>{item.numero}</Text>
+                    <Text style={styles.numberText}>{item.categoria.toUpperCase()} • {item.numero}</Text>
                   </View>
                 </View>
 
@@ -286,5 +329,31 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.textSubtle,
     textAlign: "center",
+  },
+  filterRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
+    marginBottom: colors.spacing.md,
+  },
+  filterChip: {
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: colors.radius,
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.cardBorderSubtle,
+  },
+  filterChipActive: {
+    backgroundColor: colors.gold,
+    borderColor: colors.gold,
+  },
+  filterChipText: {
+    fontSize: 12.5,
+    fontWeight: "700",
+    color: colors.textMuted,
+  },
+  filterChipTextActive: {
+    color: colors.textDark,
   },
 });

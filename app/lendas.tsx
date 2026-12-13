@@ -19,6 +19,8 @@ interface LendaItem {
   titulo: string;
   autor: string;
   tempoLeitura: string;
+  tipo: "Lenda Popular" | "História Real";
+  resumo: string;
   historia: string;
   tag: string;
   audioFile: any;
@@ -30,6 +32,8 @@ const listaLendas: LendaItem[] = [
     titulo: "Lagoa das Lágrimas",
     autor: "Nivaldo Krüger",
     tempoLeitura: "2 min",
+    tipo: "Lenda Popular",
+    resumo: "Origem mítica da Lagoa das Lágrimas, ligada ao amor e à espera da noiva do cacique Dorin.",
     tag: "MEMÓRIA INDÍGENA",
     audioFile: require("../assets/audio/lendas/lenda_lagoa.mp3"),
     historia:
@@ -40,6 +44,8 @@ const listaLendas: LendaItem[] = [
     titulo: "Capela do Degolado",
     autor: "Tradição Popular (via Lab Dicas)",
     tempoLeitura: "2 min",
+    tipo: "Lenda Popular",
+    resumo: "Relato popular sobre um jovem soldado injustiçado que deu origem a uma capela de devoção.",
     tag: "DEVOÇÃO POPULAR",
     audioFile: require("../assets/audio/lendas/lenda_degolado.mp3"),
     historia:
@@ -50,6 +56,8 @@ const listaLendas: LendaItem[] = [
     titulo: "A Serpente da Lagoa",
     autor: "Tradição Oral Urbana",
     tempoLeitura: "3 min",
+    tipo: "Lenda Popular",
+    resumo: "História contada por gerações sobre uma serpente gigante adormecida sob a Catedral e a Lagoa.",
     tag: "FOLCLORE URBANO",
     audioFile: require("../assets/audio/lendas/lenda_serpente.mp3"),
     historia:
@@ -60,6 +68,8 @@ const listaLendas: LendaItem[] = [
     titulo: "Belmiro de Miranda: O Construtor da Liberdade",
     autor: "ALAC (Acad. de Letras, Artes e Ciências)",
     tempoLeitura: "4 min",
+    tipo: "História Real",
+    resumo: "Biografia de Belmiro de Miranda, mestre de obras que comprou a própria liberdade e alforriou mais de 50 pessoas.",
     tag: "HERÓI ABOLICIONISTA",
     audioFile: require("../assets/audio/lendas/lenda_belmiro.mp3"),
     historia:
@@ -194,7 +204,7 @@ export default function Lendas() {
                 <View key={item.id} style={styles.card}>
                   <View style={styles.cardHeaderRow}>
                     <View style={styles.tagPill}>
-                      <Text style={styles.tagText}>{item.tag}</Text>
+                      <Text style={styles.tagText}>{item.tipo.toUpperCase()} • {item.tag}</Text>
                     </View>
 
                     <TouchableOpacity
@@ -358,10 +368,14 @@ export default function Lendas() {
                   contentContainerStyle={styles.modalContentScroll}
                 >
                   <View style={styles.modalTag}>
-                    <Text style={styles.modalTagText}>{lendaSelecionada.tag}</Text>
+                    <Text style={styles.modalTagText}>{lendaSelecionada.tipo.toUpperCase()} • {lendaSelecionada.tag}</Text>
                   </View>
 
                   <Text style={styles.modalTitle}>{lendaSelecionada.titulo}</Text>
+                  <View style={styles.modalSummaryBox}>
+                    <Text style={styles.modalSummaryLabel}>EM RESUMO</Text>
+                    <Text style={styles.modalSummaryText}>{lendaSelecionada.resumo}</Text>
+                  </View>
 
                   <Text style={styles.modalAuthor}>
                     Registro Histórico: {lendaSelecionada.autor}
@@ -700,5 +714,25 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.textSubtle,
     textAlign: "center",
+  },
+  modalSummaryBox: {
+    backgroundColor: colors.card,
+    borderRadius: colors.radius,
+    padding: colors.spacing.md,
+    borderWidth: 1,
+    borderColor: colors.cardBorderSubtle,
+    marginBottom: colors.spacing.md,
+  },
+  modalSummaryLabel: {
+    fontSize: 10.5,
+    fontWeight: "800",
+    color: colors.gold,
+    letterSpacing: 1.1,
+    marginBottom: 4,
+  },
+  modalSummaryText: {
+    fontSize: 14,
+    color: colors.textMuted,
+    lineHeight: 20,
   },
 });

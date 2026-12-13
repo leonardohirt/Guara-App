@@ -72,8 +72,7 @@ export default function Home() {
             </Text>
 
             <Text style={styles.heroDescription}>
-              Plataforma digital para preservação historiográfica, educação cívica
-              e salvaguarda do patrimônio material e imaterial de Guarapuava.
+              Descubra a história, os símbolos, as lendas e o hino de Guarapuava de forma simples, visual e interativa.
             </Text>
 
             {/* AÇÕES PRINCIPAIS EQUILIBRADAS (CIVIS E EDUCACIONAIS) */}
@@ -121,9 +120,9 @@ export default function Home() {
             </View>
           </View>
 
-          {/* SEÇÃO ACERVO HISTÓRICO */}
+          {/* SEÇÃO TRILHA DE APRENDIZAGEM */}
           <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>ACERVO E CULTURA</Text>
+            <Text style={styles.sectionTitle}>TRILHA DE APRENDIZAGEM</Text>
             <View style={styles.sectionDivider} />
           </View>
 
@@ -138,11 +137,11 @@ export default function Home() {
             </View>
             <View style={styles.featuredBody}>
               <View style={styles.featuredTagRow}>
-                <Text style={styles.featuredTag}>ICONOGRAFIA URBANA</Text>
+                <Text style={styles.featuredTag}>COMPARATIVO VISUAL</Text>
               </View>
               <Text style={styles.featuredTitle}>Ontem e Hoje: Evolução Urbana</Text>
               <Text style={styles.featuredDesc}>
-                Comparativo visual dos 5 marcos arquitetônicos fundamentais com registros históricos catalogados.
+                Veja 5 lugares históricos de Guarapuava lado a lado: como eram no passado e como estão hoje.
               </Text>
             </View>
             <Feather name="arrow-right" size={20} color={colors.gold} />
@@ -160,11 +159,11 @@ export default function Home() {
                 <View style={styles.smallIconBox}>
                   <Feather name="mic" size={18} color={colors.gold} />
                 </View>
-                <Text style={styles.gridBadge}>ÁUDIO NEURAL</Text>
+                <Text style={styles.gridBadge}>OUVIR E LER</Text>
               </View>
-              <Text style={styles.gridCardTitle}>Mitos e Tradições</Text>
+              <Text style={styles.gridCardTitle}>Lendas e Histórias Reais</Text>
               <Text style={styles.gridCardDesc}>
-                Belmiro de Miranda, Lagoa das Lágrimas e narrativas orais em áudio de estúdio.
+                Belmiro de Miranda, Lagoa das Lágrimas e outras narrativas com áudio narrado.
               </Text>
             </TouchableOpacity>
 

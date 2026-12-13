@@ -23,6 +23,7 @@ const marcosHistoricos = [
     imagemAtual: require("../assets/images/historico/catedral_novo.jpg"),
     fontes: "A Primeira Universidade do Paraná / Acervo Municipal",
     ano: "Século XX vs Atualidade",
+    oQueObservar: "Repare na torre central e na praça ao redor: a fachada foi preservada enquanto a cidade cresceu em volta.",
   },
   {
     id: 2,
@@ -33,6 +34,7 @@ const marcosHistoricos = [
     imagemAtual: require("../assets/images/historico/lagoa_novo.jpg"),
     fontes: "Paraná Histórica / Secretaria de Turismo",
     ano: "Memória vs Hoje",
+    oQueObservar: "Compare as margens de terra batida do antigo Rocio com a urbanização e o paisagismo atuais.",
   },
   {
     id: 3,
@@ -43,6 +45,7 @@ const marcosHistoricos = [
     imagemAtual: require("../assets/images/historico/carneiro_novo.jpg"),
     fontes: "Memória Urbana de Guarapuava",
     ano: "Educação & Tradição",
+    oQueObservar: "Note a simetria das janelas e da entrada principal, mantidas como referência arquitetônica.",
   },
   {
     id: 4,
@@ -53,6 +56,7 @@ const marcosHistoricos = [
     imagemAtual: require("../assets/images/historico/museu_novo.jpg"),
     fontes: "Patrimônio Cultural do Paraná",
     ano: "Preservação da Identidade",
+    oQueObservar: "Observe como o casarão histórico manteve sua estrutura original, agora restaurada para visitação.",
   },
   {
     id: 5,
@@ -63,6 +67,7 @@ const marcosHistoricos = [
     imagemAtual: require("../assets/images/historico/lago_novo.jpg"),
     fontes: "Guarapuava Histórica / Fotografia Contemporânea",
     ano: "Evolução Urbana",
+    oQueObservar: "Veja a transformação da área verde e das pistas de caminhada ao redor do espelho d'água.",
   },
 ];
 
@@ -115,6 +120,13 @@ export default function FotosHistoricas() {
                 </View>
 
                 <Text style={styles.marcoDescricao}>{marco.descricao}</Text>
+                <View style={styles.observeBox}>
+                  <Feather name="eye" size={14} color={colors.gold} style={{ marginTop: 2 }} />
+                  <Text style={styles.observeText}>
+                    <Text style={styles.observeLabel}>O que observar: </Text>
+                    {marco.oQueObservar}
+                  </Text>
+                </View>
 
                 {/* COMPARATIVO LADO A LADO */}
                 <View style={styles.imageGridRow}>
@@ -418,5 +430,26 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.textSubtle,
     textAlign: "center",
+  },
+  observeBox: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 8,
+    marginTop: colors.spacing.sm,
+    padding: colors.spacing.sm,
+    borderRadius: colors.radiusSm,
+    backgroundColor: colors.background,
+    borderWidth: 1,
+    borderColor: colors.cardBorderSubtle,
+  },
+  observeLabel: {
+    fontWeight: "700",
+    color: colors.goldBright,
+  },
+  observeText: {
+    flex: 1,
+    fontSize: 13.5,
+    color: colors.textMuted,
+    lineHeight: 19,
   },
 });
