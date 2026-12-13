@@ -126,6 +126,21 @@ export default function Config() {
                   </Text>
                 </View>
               </View>
+
+              <View style={styles.creditDivider} />
+
+              <View style={styles.creditItem}>
+                <View style={styles.creditIconBox}>
+                  <Feather name="award" size={18} color={colors.gold} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.creditRole}>Fonte de Pesquisa & Estudo Histórico</Text>
+                  <Text style={styles.creditName}>IHG — Instituto Histórico de Guarapuava</Text>
+                  <Text style={styles.creditDetail}>
+                    Acervo documental e base de estudos utilizada na pesquisa histórica do aplicativo.
+                  </Text>
+                </View>
+              </View>
             </View>
           </View>
 
