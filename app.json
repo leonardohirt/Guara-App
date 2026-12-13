@@ -15,7 +15,7 @@
     "android": {
       "package": "com.guarapuava.hino",
       "adaptiveIcon": {
-        "backgroundColor": "#0b1f3a",
+        "backgroundColor": "#0D1B2A",
         "foregroundImage": "./assets/images/icon.png"
       },
       "edgeToEdgeEnabled": true,
@@ -33,7 +33,7 @@
           "image": "./assets/images/splash.png",
           "imageWidth": 250,
           "resizeMode": "contain",
-          "backgroundColor": "#0b1f3a"
+          "backgroundColor": "#0D1B2A"
         }
       ],
       "expo-font",

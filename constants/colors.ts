@@ -4,21 +4,21 @@ export const colors = {
   backgroundDark: "#08121D",
   backgroundElevated: "#16263A",
   
-  // 2. Cor Institucional Principal: Azul Celeste do Brasão
+  // 2. Cor Institucional Principal: Azul Celeste + Ouro dos Trigais
   gold: "#4DA3FF",
-  goldBright: "#7CC0FF",
-  goldChampagne: "#EBF4FF",
+  goldBright: "#EAB308",
+  goldChampagne: "#F7EEDD",
   goldLight: "rgba(77, 163, 255, 0.14)",
-  goldGlow: "rgba(77, 163, 255, 0.28)",
+  goldGlow: "rgba(212, 160, 23, 0.28)",
 
   // 2b. Acento secundário: Ouro dos Trigais
   accentGold: "#D4A017",
   
-  // 3. Superfícies Azul Petróleo limpas
+  // 3. Superfícies Azul Petróleo com borda sutil dourada
   card: "#16263A",
   cardGlass: "#16263A",
   cardGlassHover: "#1E334D",
-  cardBorder: "rgba(77, 163, 255, 0.30)",
+  cardBorder: "rgba(212, 160, 23, 0.32)",
   cardBorderSubtle: "rgba(255, 255, 255, 0.10)",
   
   // 4. Tipografia clara de alto contraste (WCAG AAA)
