@@ -1,28 +1,28 @@
 export const colors = {
-  // 1. Fundo limpo e austero (Ardósia Profunda)
-  background: "#0B0F17",
-  backgroundDark: "#070A0F",
-  backgroundElevated: "#131923",
+  // 1. Fundo Editorial Claro (Papel / Museu)
+  background: "#F7F5F0",
+  backgroundDark: "#EFECE4",
+  backgroundElevated: "#FFFFFF",
   
-  // 2. Única cor de destaque com identidade: Ouro Histórico dos trigais
-  gold: "#C5A059",
-  goldBright: "#DFCA9B",
-  goldChampagne: "#F7EEDD",
-  goldLight: "rgba(197, 160, 89, 0.12)",
-  goldGlow: "rgba(197, 160, 89, 0.25)",
+  // 2. Cor Institucional Principal: Azul Guarapuava mais claro
+  gold: "#1D4B8F",
+  goldBright: "#2B62B3",
+  goldChampagne: "#E8F0FA",
+  goldLight: "rgba(29, 75, 143, 0.10)",
+  goldGlow: "rgba(29, 75, 143, 0.20)",
   
-  // 3. Superfícies sólidas e discretas (sem brilhos ou gradientes pesados)
-  card: "#131923",
-  cardGlass: "#131923",
-  cardGlassHover: "#1A2230",
-  cardBorder: "rgba(197, 160, 89, 0.3)",
-  cardBorderSubtle: "rgba(255, 255, 255, 0.08)",
+  // 3. Superfícies brancas limpas e discretas
+  card: "#FFFFFF",
+  cardGlass: "#FFFFFF",
+  cardGlassHover: "#F1F5F9",
+  cardBorder: "rgba(29, 75, 143, 0.25)",
+  cardBorderSubtle: "rgba(15, 23, 42, 0.08)",
   
-  // 4. Tipografia de alto contraste para leitura sem esforço (WCAG AAA)
-  text: "#F8FAFC",
-  textMuted: "#CBD5E1",
-  textSubtle: "#94A3B8",
-  textDark: "#0B0F17",
+  // 4. Tipografia escura de alto contraste (WCAG AAA)
+  text: "#0F172A",
+  textMuted: "#334155",
+  textSubtle: "#64748B",
+  textDark: "#FFFFFF",
   
   // 5. Estados funcionais
   correct: "#10B981",

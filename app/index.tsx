@@ -61,6 +61,11 @@ export default function Home() {
           
           {/* HERO SECTION */}
           <View style={styles.heroCard}>
+            <Image
+              source={require("../assets/images/lagoa.jpg")}
+              style={styles.heroBannerImage}
+              resizeMode="cover"
+            />
             <View style={styles.badge}>
               <View style={styles.badgeDot} />
               <Text style={styles.badgeText}>GUARAPUAVA • TERRA DO LOBO BRAVO</Text>
@@ -261,16 +266,22 @@ const styles = StyleSheet.create({
     marginBottom: colors.spacing.lg,
     ...Platform.select({
       web: {
-        boxShadow: "0 4px 16px rgba(0,0,0,0.25)",
+        boxShadow: "0 4px 16px rgba(15, 23, 42, 0.08)",
       },
       default: {
         elevation: 2,
         shadowColor: "#000",
         shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.15,
+        shadowOpacity: 0.08,
         shadowRadius: 6,
       },
     }),
+  },
+  heroBannerImage: {
+    width: "100%",
+    height: 150,
+    borderRadius: colors.radiusSm,
+    marginBottom: colors.spacing.md,
   },
   badge: {
     flexDirection: "row",

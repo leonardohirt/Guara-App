@@ -10,10 +10,10 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 export default function RootLayout() {
   const colorScheme = useColorScheme();
 
-  const customDarkTheme = {
-    ...DarkTheme,
+  const customLightTheme = {
+    ...DefaultTheme,
     colors: {
-      ...DarkTheme.colors,
+      ...DefaultTheme.colors,
       background: colors.background,
       card: colors.background,
       text: colors.text,
@@ -23,7 +23,7 @@ export default function RootLayout() {
   };
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? customDarkTheme : DefaultTheme}>
+    <ThemeProvider value={customLightTheme}>
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: colors.background },
@@ -35,7 +35,7 @@ export default function RootLayout() {
           headerShadowVisible: false,
         }}
       />
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
     </ThemeProvider>
   );
 }
