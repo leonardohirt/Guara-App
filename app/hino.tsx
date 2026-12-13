@@ -81,7 +81,9 @@ export default function Hino() {
   const [showMeaning, setShowMeaning] = useState(false);
 
   async function toggleAudio() {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    try {
+      await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    } catch {}
     if (!sound.current) {
       try {
         const { sound: newSound } = await Audio.Sound.createAsync(
@@ -93,6 +95,7 @@ export default function Hino() {
 
         newSound.setOnPlaybackStatusUpdate((status) => {
           if (!status.isLoaded) return;
+          setIsPlaying(status.isPlaying);
           setPosition(status.positionMillis);
           if (status.durationMillis) {
             setDuration(status.durationMillis);
@@ -107,12 +110,17 @@ export default function Hino() {
         console.log("Erro ao carregar áudio do hino:", e);
       }
     } else {
-      if (isPlaying) {
-        await sound.current.pauseAsync();
-        setIsPlaying(false);
-      } else {
-        await sound.current.playAsync();
-        setIsPlaying(true);
+      try {
+        const status = await sound.current.getStatusAsync();
+        if (status.isLoaded && status.isPlaying) {
+          await sound.current.pauseAsync();
+          setIsPlaying(false);
+        } else {
+          await sound.current.playAsync();
+          setIsPlaying(true);
+        }
+      } catch (e) {
+        console.log("Erro ao alternar áudio do hino:", e);
       }
     }
   }

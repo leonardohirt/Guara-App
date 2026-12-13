@@ -5,11 +5,11 @@ export const colors = {
   backgroundElevated: "#FFFFFF",
   
   // 2. Cor Institucional Principal: Azul Celeste do Brasão de Guarapuava
-  gold: "#2B6CB0",
-  goldBright: "#1E4E8C",
+  gold: "#3B82C4",
+  goldBright: "#2563A8",
   goldChampagne: "#EBF4FF",
-  goldLight: "rgba(43, 108, 176, 0.10)",
-  goldGlow: "rgba(43, 108, 176, 0.22)",
+  goldLight: "rgba(59, 130, 196, 0.12)",
+  goldGlow: "rgba(59, 130, 196, 0.24)",
 
   // 2b. Acento secundário: Ouro dos Trigais
   accentGold: "#D4A017",
