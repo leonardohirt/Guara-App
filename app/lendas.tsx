@@ -1,3 +1,4 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";
 import { Audio } from "expo-av";
 import { Feather, Ionicons } from "@expo/vector-icons";
@@ -93,6 +94,19 @@ export default function Lendas() {
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
   const [lendaSelecionada, setLendaSelecionada] = useState<LendaItem | null>(null);
+  const [lendasLidas, setLendasLidas] = useState<number[]>([]);
+  const [playbackRate, setPlaybackRate] = useState<number>(1.0);
+
+  useEffect(() => {
+    AsyncStorage.getItem("@guara_app_lendas_lidas")
+      .then((val) => {
+        if (val) {
+          const parsed = JSON.parse(val);
+          if (Array.isArray(parsed)) setLendasLidas(parsed);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -155,9 +169,25 @@ export default function Lendas() {
     }
   }
 
+  async function ciclarVelocidade() {
+    const rates = [1.0, 1.25, 1.5];
+    const next = rates[(rates.indexOf(playbackRate) + 1) % rates.length];
+    setPlaybackRate(next);
+    if (soundRef.current) {
+      try {
+        await soundRef.current.setRateAsync(next, true);
+      } catch {}
+    }
+  }
+
   function abrirLeitura(item: LendaItem) {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     setLendaSelecionada(item);
+    if (!lendasLidas.includes(item.id)) {
+      const updated = [...lendasLidas, item.id];
+      setLendasLidas(updated);
+      AsyncStorage.setItem("@guara_app_lendas_lidas", JSON.stringify(updated)).catch(() => {});
+    }
   }
 
   function fecharLeitura() {

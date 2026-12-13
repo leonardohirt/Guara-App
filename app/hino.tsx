@@ -419,13 +419,13 @@ const styles = StyleSheet.create({
     paddingVertical: colors.spacing.sm,
   },
   lyricRow: {
-    paddingVertical: 10,
+    paddingVertical: 5,
     paddingHorizontal: colors.spacing.sm,
     borderRadius: colors.radiusSm,
-    marginBottom: 4,
+    marginBottom: 2,
   },
   activeLyricRow: {
-    backgroundColor: "rgba(197, 160, 89, 0.12)",
+    backgroundColor: colors.goldLight,
     borderLeftWidth: 3,
     borderLeftColor: colors.gold,
   },

@@ -201,6 +201,7 @@ export default function Curiosidades() {
 
                 <Text style={styles.questionTitle}>{item.pergunta}</Text>
                 <Text style={styles.answerText}>{item.resposta}</Text>
+                <Text style={styles.sourceText}>Fonte: Acervo Histórico Municipal / IBGE / Museu Visconde de Guarapuava</Text>
               </View>
             ))}
           </View>
@@ -355,5 +356,11 @@ const styles = StyleSheet.create({
   },
   filterChipTextActive: {
     color: colors.textDark,
+  },
+  sourceText: {
+    marginTop: 8,
+    fontSize: 11.5,
+    fontStyle: "italic",
+    color: colors.textSubtle,
   },
 });

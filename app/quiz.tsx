@@ -151,6 +151,9 @@ export default function Quiz() {
   const [score, setScore] = useState(0);
   const [showResult, setShowResult] = useState(false);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
+  const [wrongAnswers, setWrongAnswers] = useState<
+    { question: string; chosen: string; correct: string; explanation: string }[]
+  >([]);
   const [bestScore, setBestScore] = useState<number | null>(null);
 
   const progressAnim = useRef(new Animated.Value(0)).current;
@@ -168,6 +171,7 @@ export default function Quiz() {
     setScore(0);
     setShowResult(false);
     setIsCorrect(null);
+    setWrongAnswers([]);
   }
 
   async function loadBestScore() {
@@ -209,6 +213,15 @@ export default function Quiz() {
       setScore((prev) => prev + 1);
     } else {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      setWrongAnswers((prev) => [
+        ...prev,
+        {
+          question: questions[currentQuestion].question,
+          chosen: option,
+          correct: questions[currentQuestion].correctAnswer,
+          explanation: questions[currentQuestion].explanation,
+        },
+      ]);
     }
   }
 
@@ -435,6 +448,20 @@ export default function Quiz() {
                       {bestScore} de 5
                     </Text>
                   </Text>
+                </View>
+              )}
+
+              {wrongAnswers.length > 0 && (
+                <View style={styles.reviewErrorsBox}>
+                  <Text style={styles.reviewErrorsTitle}>REVISÃO DOS ERROS ({wrongAnswers.length})</Text>
+                  {wrongAnswers.map((item, idx) => (
+                    <View key={idx} style={styles.reviewErrorItem}>
+                      <Text style={styles.reviewErrorQ}>{item.question}</Text>
+                      <Text style={styles.reviewErrorWrong}>Sua resposta: {item.chosen}</Text>
+                      <Text style={styles.reviewErrorCorrect}>Correta: {item.correct}</Text>
+                      <Text style={styles.reviewErrorExp}>{item.explanation}</Text>
+                    </View>
+                  ))}
                 </View>
               )}
 
@@ -789,5 +816,44 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: "700",
     color: colors.goldBright,
+  },
+  reviewErrorsBox: {
+    width: "100%",
+    marginBottom: colors.spacing.md,
+    gap: 8,
+  },
+  reviewErrorsTitle: {
+    fontSize: 11,
+    fontWeight: "800",
+    color: colors.incorrect,
+    letterSpacing: 1.1,
+    marginBottom: 2,
+  },
+  reviewErrorItem: {
+    backgroundColor: colors.background,
+    borderRadius: colors.radiusSm,
+    padding: colors.spacing.sm,
+    borderWidth: 1,
+    borderColor: colors.cardBorderSubtle,
+    gap: 3,
+  },
+  reviewErrorQ: {
+    fontSize: 13.5,
+    fontWeight: "700",
+    color: colors.text,
+  },
+  reviewErrorWrong: {
+    fontSize: 12.5,
+    color: colors.incorrect,
+  },
+  reviewErrorCorrect: {
+    fontSize: 12.5,
+    fontWeight: "700",
+    color: colors.correct,
+  },
+  reviewErrorExp: {
+    fontSize: 12.5,
+    color: colors.textMuted,
+    marginTop: 2,
   },
 });

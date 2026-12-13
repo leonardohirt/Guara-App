@@ -160,6 +160,24 @@ export default function Historia() {
               </View>
             </View>
 
+            {/* BRASÃO E BANDEIRA OFICIAIS */}
+            <View style={styles.brasaoCard}>
+              <Text style={styles.brasaoTitle}>Brasão e Bandeira de Guarapuava</Text>
+              <Text style={styles.brasaoIntro}>
+                O Brasão Oficial reúne os elementos que contam a formação da cidade. Cada símbolo representa uma parte da história local:
+              </Text>
+              <Text style={styles.brasaoItem}><Text style={styles.glossaryTerm}>• Coroa Mural (topo): </Text>representa a autonomia política do município.</Text>
+              <Text style={styles.brasaoItem}><Text style={styles.glossaryTerm}>• Fortim Atalaia e Bandeira: </Text>marco da Real Expedição de 1810.</Text>
+              <Text style={styles.brasaoItem}><Text style={styles.glossaryTerm}>• Lobo-Guará: </Text>origem do nome Guarapuava (&quot;Lobo Bravo&quot;).</Text>
+              <Text style={styles.brasaoItem}><Text style={styles.glossaryTerm}>• Boi e Campos Verdes: </Text>força da pecuária e do tropeirismo.</Text>
+              <Text style={styles.brasaoItem}><Text style={styles.glossaryTerm}>• Igreja Matriz: </Text>fé e fundação da Freguesia em 1819.</Text>
+              <Text style={styles.brasaoItem}><Text style={styles.glossaryTerm}>• Esfera Armilar (centro): </Text>ligação com a história do Brasil Imperial.</Text>
+              <Text style={styles.brasaoItem}><Text style={styles.glossaryTerm}>• Erva-Mate e Trigo (laterais): </Text>riquezas agrícolas da região.</Text>
+              <Text style={styles.brasaoSource}>
+                Fonte: Lei Municipal / Museu Histórico Visconde de Guarapuava e IBGE Cidades.
+              </Text>
+            </View>
+
             {/* CITAÇÃO POÉTICA */}
             <View style={styles.quoteBlock}>
               <Text style={styles.quoteBody}>
@@ -231,7 +249,7 @@ const styles = StyleSheet.create({
   },
   imageOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: "rgba(11, 15, 23, 0.55)",
+    backgroundColor: "rgba(15, 23, 42, 0.72)",
     justifyContent: "flex-end",
     padding: colors.spacing.md,
   },
@@ -252,7 +270,7 @@ const styles = StyleSheet.create({
   imageHeroTitle: {
     fontSize: 24,
     fontWeight: "800",
-    color: colors.text,
+    color: "#FFFFFF",
     letterSpacing: -0.3,
   },
 
@@ -482,5 +500,37 @@ const styles = StyleSheet.create({
     fontSize: 13.5,
     fontWeight: "800",
     color: colors.textDark,
+  },
+  brasaoCard: {
+    marginTop: colors.spacing.md,
+    backgroundColor: colors.card,
+    borderRadius: colors.radius,
+    padding: colors.spacing.md,
+    borderWidth: 1,
+    borderColor: colors.cardBorder,
+    gap: 6,
+  },
+  brasaoTitle: {
+    fontSize: 16,
+    fontWeight: "800",
+    color: colors.gold,
+    marginBottom: 2,
+  },
+  brasaoIntro: {
+    fontSize: 14,
+    color: colors.textMuted,
+    lineHeight: 20,
+    marginBottom: 4,
+  },
+  brasaoItem: {
+    fontSize: 13.5,
+    color: colors.textMuted,
+    lineHeight: 20,
+  },
+  brasaoSource: {
+    marginTop: 6,
+    fontSize: 12,
+    fontStyle: "italic",
+    color: colors.textSubtle,
   },
 });

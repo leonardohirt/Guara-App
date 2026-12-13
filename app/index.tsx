@@ -1,7 +1,8 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";
 import { Feather, Ionicons } from "@expo/vector-icons";
-import { Stack, useRouter } from "expo-router";
-import React from "react";
+import { Stack, useFocusEffect, useRouter } from "expo-router";
+import React, { useCallback, useState } from "react";
 import {
   Image,
   Platform,
@@ -15,6 +16,20 @@ import { colors } from "@/constants/colors";
 
 export default function Home() {
   const router = useRouter();
+  const [lendasLidasCount, setLendasLidasCount] = useState(0);
+
+  useFocusEffect(
+    useCallback(() => {
+      AsyncStorage.getItem("@guara_app_lendas_lidas")
+        .then((val) => {
+          if (val) {
+            const parsed = JSON.parse(val);
+            if (Array.isArray(parsed)) setLendasLidasCount(parsed.length);
+          }
+        })
+        .catch(() => {});
+    }, [])
+  );
 
   const handleNavigate = (path: any) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -80,45 +95,36 @@ export default function Home() {
               Descubra a história, os símbolos, as lendas e o hino de Guarapuava de forma simples, visual e interativa.
             </Text>
 
-            {/* AÇÕES PRINCIPAIS EQUILIBRADAS (CIVIS E EDUCACIONAIS) */}
+            {/* AÇÕES PRINCIPAIS: BASE DA CIDADE (HISTÓRIA & HINO) */}
             <View style={styles.heroActionCluster}>
-              {/* 1. OUVIR O HINO */}
-              <TouchableOpacity
-                style={styles.primaryActionButton}
-                activeOpacity={0.85}
-                onPress={() => handleNavigate("/hino")}
-              >
-                <Ionicons name="play" size={18} color={colors.textDark} style={{ marginRight: 8 }} />
-                <Text style={styles.primaryActionText}>OUVIR O HINO MUNICIPAL</Text>
-              </TouchableOpacity>
-
-              {/* 2. DUPLA EDUCACIONAL: HISTÓRIA & QUIZ */}
               <View style={styles.heroSecondaryRow}>
                 <TouchableOpacity
                   style={styles.educationButton}
                   activeOpacity={0.85}
                   onPress={() => handleNavigate("/historia")}
+                  accessibilityLabel="Abrir História Oficial e Símbolos de Guarapuava"
                 >
                   <View style={styles.btnIconCircle}>
                     <Feather name="book-open" size={16} color={colors.gold} />
                   </View>
                   <View style={styles.btnTextCol}>
                     <Text style={styles.educationButtonTitle}>História Oficial</Text>
-                    <Text style={styles.educationButtonSub}>Linha do Tempo 1770–1871</Text>
+                    <Text style={styles.educationButtonSub}>Linha do Tempo e Símbolos</Text>
                   </View>
                 </TouchableOpacity>
 
                 <TouchableOpacity
                   style={styles.educationButton}
                   activeOpacity={0.85}
-                  onPress={() => handleNavigate("/quiz")}
+                  onPress={() => handleNavigate("/hino")}
+                  accessibilityLabel="Ouvir o Hino Municipal de Guarapuava"
                 >
                   <View style={styles.btnIconCircle}>
-                    <Feather name="award" size={16} color={colors.gold} />
+                    <Ionicons name="play" size={16} color={colors.gold} />
                   </View>
                   <View style={styles.btnTextCol}>
-                    <Text style={styles.educationButtonTitle}>Desafio Escolar</Text>
-                    <Text style={styles.educationButtonSub}>Quiz de Conhecimento</Text>
+                    <Text style={styles.educationButtonTitle}>Ouvir o Hino</Text>
+                    <Text style={styles.educationButtonSub}>Letra e Significado</Text>
                   </View>
                 </TouchableOpacity>
               </View>
@@ -164,7 +170,9 @@ export default function Home() {
                 <View style={styles.smallIconBox}>
                   <Feather name="mic" size={18} color={colors.gold} />
                 </View>
-                <Text style={styles.gridBadge}>OUVIR E LER</Text>
+                <Text style={styles.gridBadge}>
+                  {lendasLidasCount > 0 ? `${lendasLidasCount}/4 LIDAS` : "OUVIR E LER"}
+                </Text>
               </View>
               <Text style={styles.gridCardTitle}>Lendas e Histórias Reais</Text>
               <Text style={styles.gridCardDesc}>
@@ -190,6 +198,17 @@ export default function Home() {
               </Text>
             </TouchableOpacity>
           </View>
+
+          {/* FECHAMENTO DA TRILHA: DESAFIO QUIZ */}
+          <TouchableOpacity
+            style={styles.primaryActionButton}
+            activeOpacity={0.85}
+            onPress={() => handleNavigate("/quiz")}
+            accessibilityLabel="Iniciar Desafio Escolar Quiz de Conhecimento"
+          >
+            <Feather name="award" size={18} color={colors.textDark} style={{ marginRight: 8 }} />
+            <Text style={styles.primaryActionText}>DESAFIO ESCOLAR (QUIZ)</Text>
+          </TouchableOpacity>
 
           {/* RODAPÉ */}
           <View style={styles.footerContainer}>
